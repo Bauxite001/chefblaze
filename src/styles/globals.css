@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "./site.css";
+@import "./admin.css";
+
+@theme {
+  /* A stove at night: soot, ash, and the four colours inside a flame. */
+  --color-soot: #120c0a;
+  --color-char: #211714;
+  --color-ash: #f6efe6;
+  --color-smoke: #c3b3a8;
+  --color-ember: #ff5a1f;
+  --color-flame: #ffc23d;
+  --color-gas: #7ea2ff;
+  --font-display: "Anybody Variable", "Arial Black", sans-serif;
+  --font-text: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-soot);
+    color: var(--color-ash);
+    font-family: var(--font-text);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    color-scheme: dark;
+  }
+  html:has(.admin) {
+    background: #fff;
+    color-scheme: light;
+  }
+  body {
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gas);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: #1a0a04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
